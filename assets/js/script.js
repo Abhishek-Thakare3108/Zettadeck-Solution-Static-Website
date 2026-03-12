@@ -7,8 +7,9 @@
   const navLinks = document.querySelector('.nav-links');
   if(toggle){
     toggle.addEventListener('click', ()=>{
-      navLinks.classList.toggle('open');
+      const isOpen = navLinks.classList.toggle('open');
       toggle.classList.toggle('open');
+      document.body.classList.toggle('nav-open', isOpen);
     });
   }
 
@@ -17,6 +18,7 @@
     if(navLinks.classList.contains('open')){
       navLinks.classList.remove('open');
       toggle.classList.remove('open');
+      document.body.classList.remove('nav-open');
     }
     setActivePage();
   }))
